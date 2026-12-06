@@ -1,86 +1,83 @@
-# Arya OS — Stage 1 Foundation
+# AryaOS
 
-Arya OS is a self-hosted personal AI operating system designed to assist with tasks, persistent memory, planning, and local AI interactions without paid API dependencies.
+> Self-hosted personal AI operating system with persistent memory, task/expense/learning trackers, and local Ollama LLM support.
 
----
+![Next.js](https://img.shields.io/badge/Next.js-15-black)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python%203.12-009688)
+![Ollama](https://img.shields.io/badge/LLM-Ollama-blue)
 
-## Architecture Overview
+## Overview
+
+AryaOS is a self-hosted personal AI operating system designed to assist with tasks, persistent memory, planning, and local AI interactions without paid API dependencies.
+
+## Key Features
+
+- **AI Playground:** Local LLM interaction powered by Ollama (with mock provider fallback)
+- **Memory Bank:** Persistent memory storage and retrieval
+- **Task Board & Automations:** Task management and automation rules
+- **Personal Trackers:** Expense, commute, and learning trackers with ML/analytics services
+- **Self-Hosted:** Runs locally via Docker Compose or standalone Python + Node.js
+
+## Tech Stack
+
+- **Frontend:** Next.js 15, React, TypeScript, Tailwind CSS (`apps/web`)
+- **Backend:** FastAPI, Python 3.12, SQLAlchemy, SQLite (`apps/api`)
+- **AI / LLM:** Ollama local provider
+- **Infrastructure:** Docker Compose, Pytest (`tests/`)
+
+## Architecture / Workflow
 
 ```text
-arya-os/
+AryaOS/
 ├── apps/
-│   ├── web/        # Next.js 15 UI (React 19, TypeScript, Tailwind CSS)
-│   └── api/        # FastAPI Backend (Python 3.12, SQLite, Ollama Provider)
-├── packages/       # Common shared libraries
-├── data/           # SQLite database directory (gitignored)
-├── docs/           # Architecture & API documentation
-├── scripts/        # Helper scripts
-├── tests/          # Pytest backend test suite
-├── .env.example    # Environment variables template
-├── docker-compose.yml # Container setup
-├── AGENTS.md       # Agent workspace guidelines
-└── README.md       # Documentation
+│   ├── web/               # Next.js 15 UI
+│   └── api/               # FastAPI backend, SQLite models, LLM providers & services
+├── data/                  # SQLite database directory (gitignored)
+├── tests/                 # Pytest backend test suite
+├── .env.example           # Environment variables template
+├── docker-compose.yml     # Container setup
+└── README.md
 ```
 
----
+## Installation & Setup
 
-## Quickstart
+### Docker Compose (Recommended)
 
-### Method 1: Using Docker Compose (Recommended)
+```bash
+docker compose up --build
+```
 
-1. Start all services:
-   ```bash
-   docker compose up --build
-   ```
+- **Frontend UI:** `http://localhost:3000`
+- **Backend OpenAPI Docs:** `http://localhost:8000/docs`
+- **Backend Health Check:** `http://localhost:8000/api/health`
 
-2. Access the applications:
-   - **Frontend UI**: [http://localhost:3000](http://localhost:3000)
-   - **Backend OpenAPI Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
-   - **Backend Health Check**: [http://localhost:8000/api/health](http://localhost:8000/api/health)
+### Local Development
 
----
-
-### Method 2: Running Locally Without Docker
-
-#### 1. Backend Setup (`apps/api`)
+**Backend (`apps/api`):**
 ```bash
 cd apps/api
 python -m venv venv
-# On Windows:
-venv\Scripts\activate
-# On Linux/macOS:
-source venv/bin/activate
-
+venv\Scripts\activate        # Linux/macOS: source venv/bin/activate
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 ```
 
-#### 2. Frontend Setup (`apps/web`)
+**Frontend (`apps/web`):**
 ```bash
 cd apps/web
 npm install
 npm run dev
 ```
 
----
+## Environment Variables
 
-## Local Ollama Setup (Optional for AI features)
+Copy `.env.example` to `.env` and configure your local database and Ollama settings.
 
-1. Install Ollama from [ollama.com](https://ollama.com).
-2. Start the Ollama daemon: `ollama serve`
-3. Pull a model (e.g. `llama3.2` or `qwen2.5`):
-   ```bash
-   ollama pull llama3.2
-   ```
-4. If Ollama is not running, Arya OS gracefully operates in local fallback mode.
+## Roadmap
 
----
+- [ ] Expanded automation triggers and agent workflows
+- [ ] Additional local model provider integrations
 
-## Running Tests
+## License & Contributing
 
-Run the backend test suite with pytest:
-
-```bash
-cd apps/api
-pytest ../../tests -v
-```
+Contributions and feedback are welcome via issues and pull requests.
